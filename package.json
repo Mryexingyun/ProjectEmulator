@@ -1,0 +1,136 @@
+{
+  "name": "learning-plugin",
+  "displayName": "古法编程学习插件",
+  "description": "帮助初学者通过手动编写代码学习编程的 VS Code 插件",
+  "version": "1.0.0",
+  "publisher": "learning-plugin",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "learning",
+    "programming",
+    "tutorial",
+    "coding",
+    "education",
+    "古法编程"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "learning-plugin.loadProject",
+        "title": "加载项目",
+        "category": "Learning",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "learning-plugin.showSteps",
+        "title": "显示学习步骤",
+        "category": "Learning",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "learning-plugin.validateCode",
+        "title": "验证代码",
+        "category": "Learning",
+        "icon": "$(check)"
+      },
+      {
+        "command": "learning-plugin.showProgress",
+        "title": "显示学习进度",
+        "category": "Learning",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "learning-plugin.showReport",
+        "title": "生成学习报告",
+        "category": "Learning",
+        "icon": "$(note)"
+      },
+      {
+        "command": "learning-plugin.nextStep",
+        "title": "下一步",
+        "category": "Learning",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "learning-plugin.prevStep",
+        "title": "上一步",
+        "category": "Learning",
+        "icon": "$(arrow-left)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "learning",
+          "title": "古法编程",
+          "icon": "media/learning.svg"
+        }
+      ]
+    },
+    "views": {
+      "learning": [
+        {
+          "id": "learningSteps",
+          "name": "学习步骤"
+        },
+        {
+          "id": "learningProgress",
+          "name": "学习进度"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "learning-plugin.loadProject",
+          "when": "true"
+        },
+        {
+          "command": "learning-plugin.showSteps",
+          "when": "true"
+        },
+        {
+          "command": "learning-plugin.validateCode",
+          "when": "true"
+        },
+        {
+          "command": "learning-plugin.showProgress",
+          "when": "true"
+        },
+        {
+          "command": "learning-plugin.showReport",
+          "when": "true"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "learning-plugin.loadProject",
+          "when": "view == learningSteps",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "install-local": "code --install-extension learning-plugin-1.0.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}
